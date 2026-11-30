@@ -1,5 +1,4 @@
 class CheckoutsController < ApplicationController
-  before_action :debug_customer_session
   before_action :authenticate_customer!
   before_action :load_cart
 
@@ -22,31 +21,17 @@ class CheckoutsController < ApplicationController
       return render :show, status: :unprocessable_entity
     end
 
-    Order.transaction do
-      @subtotal = 0
+    if params[:commit] != "Confirm Order"
+      calculate_totals
+      @preview = true
+      return render :show
+    end
 
+    Order.transaction do
       @cart_items = Product.where(id: session[:cart].keys)
                            .order(:id).lock.to_a
 
-      if @cart_items.size != session[:cart].size
-        raise "A product in your bag is no longer available."
-      end
-
-      @cart_items.each do |product|
-        quantity = session[:cart][product.id.to_s].to_i
-
-        if quantity <= 0 || quantity > product.stock_quantity
-          raise "Insufficient stock for #{product.name}."
-        end
-
-        @subtotal += product.price * quantity
-      end
-
-      province = @customer.province
-
-      gst = (@subtotal * province.gst_rate / 100).round(2)
-      pst = (@subtotal * province.pst_rate / 100).round(2)
-      hst = (@subtotal * province.hst_rate / 100).round(2)
+      calculate_totals
 
       @customer.save!
 
@@ -54,12 +39,12 @@ class CheckoutsController < ApplicationController
         street_address: @customer.street_address,
         city: @customer.city,
         postal_code: @customer.postal_code,
-        province_name: province.name,
+        province_name: @customer.province.name,
         subtotal: @subtotal,
-        gst: gst,
-        pst: pst,
-        hst: hst,
-        grand_total: @subtotal + gst + pst + hst,
+        gst: @gst,
+        pst: @pst,
+        hst: @hst,
+        grand_total: @grand_total,
         status: "unpaid"
       )
 
@@ -87,22 +72,37 @@ class CheckoutsController < ApplicationController
                 status: :see_other
 
   rescue ActiveRecord::RecordInvalid, RuntimeError => e
+    @preview = false
     flash.now[:alert] = e.message
     render :show, status: :unprocessable_entity
   end
 
   private
 
-  def debug_customer_session
-    value = session["warden.user.customer.key"]
-
-    Rails.logger.info "CUSTOMER SESSION TYPE: #{value.class}"
-
-    if value.is_a?(Hash)
-      Rails.logger.info "CUSTOMER SESSION KEY TYPES: #{value.keys.map(&:class).inspect}"
-      Rails.logger.info "CUSTOMER SESSION VALUE TYPES: #{value.values.map(&:class).inspect}"
-      Rails.logger.info "CUSTOMER SESSION KNOWN KEYS: #{value.keys.select { |k| %w[id username email created_at updated_at _aj_serialized _aj_symbol_keys].include?(k.to_s) }.inspect}"
+  def calculate_totals
+    if @cart_items.size != session[:cart].size
+      raise "A product in your bag is no longer available."
     end
+
+    @subtotal = 0
+
+    @cart_items.each do |product|
+      quantity = session[:cart][product.id.to_s].to_i
+
+      if quantity <= 0 || quantity > product.stock_quantity
+        raise "Insufficient stock for #{product.name}."
+      end
+
+      @subtotal += product.price * quantity
+    end
+
+    province = @customer.province
+
+    @gst = (@subtotal * province.gst_rate / 100).round(2)
+    @pst = (@subtotal * province.pst_rate / 100).round(2)
+    @hst = (@subtotal * province.hst_rate / 100).round(2)
+
+    @grand_total = @subtotal + @gst + @pst + @hst
   end
 
   def load_cart
