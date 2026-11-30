@@ -1,0 +1,74 @@
+<section class="checkout-page">
+  <h1>Checkout</h1>
+  <p>Complete your shipping information to place your order.</p>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Shipping Information</h2>
+
+      <%= form_with model: @customer,
+                    url: checkout_path,
+                    method: :post,
+                    data: { turbo: false } do |f| %>
+
+        <div class="auth-field">
+          <%= f.label :street_address, "Street Address" %>
+          <%= f.text_field :street_address, required: true %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :city %>
+          <%= f.text_field :city, required: true %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :province_id, "Province or Territory" %>
+          <%= f.collection_select :province_id,
+                                  @provinces,
+                                  :id,
+                                  :name,
+                                  { prompt: "Select your province" },
+                                  { required: true } %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :postal_code, "Postal Code" %>
+          <%= f.text_field :postal_code, required: true %>
+        </div>
+
+        <%= f.submit "Place Order",
+                     class: "auth-submit-button" %>
+      <% end %>
+    </div>
+
+    <div class="checkout-card">
+      <h2>Order Summary</h2>
+
+      <% @cart_items.each do |product| %>
+        <% quantity = session[:cart][product.id.to_s].to_i %>
+
+        <div class="checkout-summary-item">
+          <span>
+            <%= product.name %> × <%= quantity %>
+          </span>
+
+          <strong>
+            <%= number_to_currency(product.price * quantity) %>
+          </strong>
+        </div>
+      <% end %>
+
+      <hr>
+
+      <div class="checkout-summary-item">
+        <strong>Subtotal</strong>
+        <strong><%= number_to_currency(@subtotal) %></strong>
+      </div>
+
+      <p>Applicable provincial taxes will be calculated
+        based on your shipping address.</p>
+
+      <%= link_to "Return to Shopping Bag", cart_path %>
+    </div>
+  </div>
+</section>

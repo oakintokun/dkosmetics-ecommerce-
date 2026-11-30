@@ -956,3 +956,70 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* Checkout Page */
+
+.checkout-page {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.checkout-page h1 {
+  color: #800020;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #ead6dd;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-card h2 {
+  color: #800020;
+  margin-bottom: 25px;
+}
+
+.checkout-card input:not([type="submit"]),
+.checkout-card select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dcc4cc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
+.checkout-summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f1e5e9;
+}
+
+.checkout-summary-item strong {
+  color: #800020;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-card {
+    padding: 20px;
+  }
+}

@@ -1,5 +1,7 @@
 
 Rails.application.routes.draw do
+  resource :checkout, only: [:show, :create]
+resources :orders, only: [:index, :show]
   devise_for :customers, controllers: {
   sessions: "customers/sessions",
   registrations: "customers/registrations"
