@@ -1,4 +1,7 @@
 class Customer < ApplicationRecord
+
+  belongs_to :province, optional: true
+has_many :orders, dependent: :restrict_with_error
   devise :database_authenticatable,
          :registerable,
          :recoverable,
