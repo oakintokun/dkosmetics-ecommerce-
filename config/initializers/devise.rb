@@ -280,10 +280,17 @@ config.authentication_keys = [:username]
   # If you want to use other strategies, that are not supported by Devise, or
   # change the failure app, you can configure them inside the config.warden block.
   #
-  # config.warden do |warden_config|
-  #   warden_config.intercept_401 = false
-  #   warden_config.default_strategies(scope: :user).unshift :some_external_strategy
-  # end
+  config.warden do |manager|
+  manager.serialize_into_session(:customer) do |customer|
+    Customer.serialize_into_session(customer)
+  end
+
+  manager.serialize_from_session(:customer) do |data|
+    if data.is_a?(Array) && data.length == 2
+      Customer.serialize_from_session(*data)
+    end
+  end
+end
 
   # ==> Mountable engine configurations
   # When using Devise inside an engine, let's call it `MyEngine`, and this engine
