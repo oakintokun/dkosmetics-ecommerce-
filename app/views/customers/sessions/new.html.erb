@@ -1,0 +1,35 @@
+
+<div class="customer-auth-page">
+  <div class="customer-auth-card">
+    <h1>Welcome Back</h1>
+
+    <p class="auth-subtitle">
+      Sign in to your Dkosmetics account.
+    </p>
+
+    <%= form_for(resource, as: resource_name, url: customer_session_path, html: { data: { turbo: false } }) do |f| %>
+
+      <div class="auth-field">
+        <%= f.label :username %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true, placeholder: "Enter your username" %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "current-password", required: true, placeholder: "Enter your password" %>
+      </div>
+
+      <%= f.submit "Sign In", class: "auth-submit-button" %>
+
+    <% end %>
+
+    <div class="auth-bottom">
+      <%= link_to "Forgot your password?", new_customer_password_path %>
+    </div>
+
+    <div class="auth-bottom">
+      New to Dkosmetics?
+      <%= link_to "Create an Account", new_customer_registration_path %>
+    </div>
+  </div>
+</div>
