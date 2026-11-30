@@ -2,84 +2,98 @@
 <html>
   <head>
     <title><%= content_for(:title) || "Dkosmetics" %></title>
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Dkosmetics">
     <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <header class="site-header">
+      <%= link_to "DKOSMETICS", root_path, class: "site-logo" %>
 
+      <nav class="site-nav">
+        <%= link_to "Home", root_path %>
+        <%= link_to "Shop", "#{root_path}#shop" %>
+        <%= link_to "Categories", categories_path %>
+        <%= link_to "About", about_path %>
+        <%= link_to "Contact", contact_path %>
+      </nav>
 
+      <div class="header-actions">
+        <% if customer_signed_in? %>
 
-<header class="site-header">
-  <%= link_to "DKOSMETICS", root_path, class: "site-logo" %>
+          <%= link_to "My Account",
+              edit_customer_registration_path,
+              class: "customer-nav-link" %>
 
-  
-<nav class="site-nav">
-  <%= link_to "Home", root_path %>
-  <%= link_to "Shop", "#{root_path}#shop" %>
-  <%= link_to "Categories", categories_path %>
-  <%= link_to "About", about_path %>
-  <%= link_to "Contact", contact_path %>
-</nav>
+          <%= link_to "My Orders",
+              orders_path,
+              class: "customer-nav-link" %>
 
+          <%= button_to "Sign Out",
+              destroy_customer_session_path,
+              method: :delete,
+              class: "customer-logout-button" %>
 
-  <div class="header-actions">
+        <% else %>
 
+          <%= link_to "Sign In",
+              new_customer_session_path,
+              class: "customer-nav-link" %>
 
-<% if customer_signed_in? %>
-  <%= link_to "My Account", edit_customer_registration_path,
-      class: "customer-nav-link" %>
+          <%= link_to "Register",
+              new_customer_registration_path,
+              class: "customer-nav-link" %>
 
-  <%= button_to "Sign Out", destroy_customer_session_path,
-      method: :delete, class: "customer-logout-button" %>
-<% else %>
-  <%= link_to "Sign In", new_customer_session_path,
-      class: "customer-nav-link" %>
+        <% end %>
 
-  <%= link_to "Register", new_customer_registration_path,
-      class: "customer-nav-link" %>
-<% end %>
+        <%= link_to "Shopping Bag (#{(session[:cart] || {}).values.sum(&:to_i)})",
+            cart_path,
+            class: "cart-nav-link" %>
 
-  <%= link_to "Shopping Bag (#{(session[:cart] || {}).values.sum(&:to_i)})",
-    cart_path, class: "cart-nav-link" %>
-    <% if admin_user_signed_in? %>
-      <%= link_to "Admin Dashboard", admin_root_path,
-          class: "admin-login-button" %>
-    <% else %>
-      <%= link_to "Admin Login", new_admin_user_session_path,
-          class: "admin-login-button" %>
+        <% if admin_user_signed_in? %>
+
+          <%= link_to "Admin Dashboard",
+              admin_root_path,
+              class: "admin-login-button" %>
+
+        <% else %>
+
+          <%= link_to "Admin Login",
+              new_admin_user_session_path,
+              class: "admin-login-button" %>
+
+        <% end %>
+      </div>
+    </header>
+
+    <% flash.each do |type, message| %>
+      <div class="flash-message flash-<%= type %>" role="status">
+        <%= message %>
+      </div>
     <% end %>
-  </div>
-</header>
-
-<% flash.each do |type, message| %>
-  <div class="flash-message flash-<%= type %>" role="status">
-    <%= message %>
-  </div>
-<% end %>
 
     <%= yield %>
 
     <footer class="site-footer">
-  <p>&copy; <%= Date.current.year %> Dkosmetics Beauty Studio & Cosmetics. All rights reserved.</p>
-
-</footer>
+      <p>
+        &copy; <%= Date.current.year %>
+        Dkosmetics Beauty Studio & Cosmetics.
+        All rights reserved.
+      </p>
+    </footer>
   </body>
 </html>

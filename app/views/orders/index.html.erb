@@ -1,0 +1,40 @@
+<section class="checkout-page">
+  <h1>My Orders</h1>
+  <p>View your previous Dkosmetics purchases.</p>
+
+  <% if @orders.any? %>
+    <% @orders.each do |order| %>
+      <div class="checkout-card" style="margin-bottom: 20px;">
+        <h2>Order #<%= order.id %></h2>
+
+        <p>
+          <strong>Date:</strong>
+          <%= order.created_at.strftime("%B %d, %Y") %>
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          <%= order.status.capitalize %>
+        </p>
+
+        <p>
+          <strong>Total:</strong>
+          <%= number_to_currency(order.grand_total) %>
+        </p>
+
+        <%= link_to "View Invoice",
+            order_path(order),
+            class: "site-page-button" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="checkout-card">
+      <h2>No orders yet</h2>
+      <p>You haven't placed any orders.</p>
+
+      <%= link_to "Start Shopping",
+          root_path,
+          class: "site-page-button" %>
+    </div>
+  <% end %>
+</section>
