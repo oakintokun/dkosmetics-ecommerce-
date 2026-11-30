@@ -1,5 +1,9 @@
 
 Rails.application.routes.draw do
+  devise_for :customers, controllers: {
+  sessions: "customers/sessions",
+  registrations: "customers/registrations"
+}
   resources :categories, only: [:index, :show]
 
   devise_for :admin_users, ActiveAdmin::Devise.config
