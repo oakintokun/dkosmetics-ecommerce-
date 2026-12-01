@@ -1,11 +1,19 @@
-
 Rails.application.routes.draw do
   resource :checkout, only: [:show, :create]
-resources :orders, only: [:index, :show]
+
+  resources :orders, only: [:index, :show] do
+    member do
+      post :pay, to: "payments#create"
+      get :payment_success, to: "payments#success"
+      get :payment_cancel, to: "payments#cancel"
+    end
+  end
+
   devise_for :customers, controllers: {
-  sessions: "customers/sessions",
-  registrations: "customers/registrations"
-}
+    sessions: "customers/sessions",
+    registrations: "customers/registrations"
+  }
+
   resources :categories, only: [:index, :show]
 
   devise_for :admin_users, ActiveAdmin::Devise.config
