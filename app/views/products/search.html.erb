@@ -9,7 +9,7 @@
   <%= render "products/search_form" %>
 
   <p class="search-summary">
-    <%= pluralize(@products.size, "product") %> found
+    <%= pluralize(@products.total_count, "product") %> found
 
     <% if @keyword.present? %>
       for "<%= @keyword %>"
@@ -20,6 +20,7 @@
     <div class="product-grid">
       <%= render @products %>
     </div>
+    <%= render "products/pagination", products: @products %>
   <% else %>
     <div class="no-results">
       <h2>No products found</h2>

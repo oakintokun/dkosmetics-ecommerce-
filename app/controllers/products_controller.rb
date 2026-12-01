@@ -1,7 +1,7 @@
-
 class ProductsController < ApplicationController
   def index
-    @products = available_products.order(:name).limit(12)
+    @products = available_products.order(:name, :id)
+                                  .page(params[:page]).per(8)
 
     @categories = Category
       .where.not(name: "Scraped Demo Products")
@@ -35,7 +35,8 @@ class ProductsController < ApplicationController
       @products = @products.where(category_id: @category_id)
     end
 
-    @products = @products.order(:name)
+    @products = @products.order(:name, :id)
+                         .page(params[:page]).per(8)
   end
 
   private

@@ -24,6 +24,7 @@
     <div class="product-grid">
       <%= render @products %>
     </div>
+    <%= render "products/pagination", products: @products %>
   </section>
 
   <section class="shop-section" id="categories">

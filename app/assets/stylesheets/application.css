@@ -1023,3 +1023,46 @@ body {
     padding: 20px;
   }
 }
+/* Storefront Pagination */
+.store-pagination {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.store-pagination .pagination-summary {
+  color: #765463;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.store-pagination .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.store-pagination .pagination a,
+.store-pagination .pagination .current {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #e9c8d5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #982750;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.store-pagination .pagination a:hover {
+  background: #f8dce7;
+  border-color: #982750;
+}
+
+.store-pagination .pagination .current {
+  background: #982750;
+  color: #ffffff;
+  border-color: #982750;
+}
