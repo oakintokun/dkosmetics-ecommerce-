@@ -1,0 +1,47 @@
+
+<div class="customer-auth-page">
+  <div class="customer-auth-card">
+    <h1>Create an Account</h1>
+
+    <p class="auth-subtitle">
+      Join Dkosmetics and discover your beauty favourites.
+    </p>
+
+    <%= form_for(resource, as: resource_name, url: customer_registration_path) do |f| %>
+
+      <%= render "customers/shared/error_messages", resource: resource %>
+
+      <div class="auth-field">
+        <%= f.label :username %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true, placeholder: "Choose a username" %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :email %>
+        <%= f.email_field :email, autocomplete: "email", required: true, placeholder: "Enter your email" %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "new-password", required: true, placeholder: "Create a password" %>
+
+        <% if @minimum_password_length %>
+          <small>Minimum <%= @minimum_password_length %> characters</small>
+        <% end %>
+      </div>
+
+      <div class="auth-field">
+        <%= f.label :password_confirmation, "Confirm Password" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true, placeholder: "Confirm your password" %>
+      </div>
+
+      <%= f.submit "Create Account", class: "auth-submit-button" %>
+
+    <% end %>
+
+    <div class="auth-bottom">
+      Already have an account?
+      <%= link_to "Sign In", new_customer_session_path %>
+    </div>
+  </div>
+</div>
