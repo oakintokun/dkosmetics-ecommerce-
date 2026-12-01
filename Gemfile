@@ -68,3 +68,4 @@ end
 gem "devise"
 gem "activeadmin"
 gem "dartsass-rails"
+gem "stripe", "~> 21.1"

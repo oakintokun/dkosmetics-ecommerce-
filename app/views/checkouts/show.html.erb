@@ -1,0 +1,131 @@
+<section class="checkout-page">
+  <h1><%= @preview ? "Review Your Order" : "Checkout" %></h1>
+
+  <p>
+    <%= @preview ?
+        "Review your shipping information and final total before confirming." :
+        "Complete your shipping information to calculate your order total." %>
+  </p>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Shipping Information</h2>
+
+      <%= form_with model: @customer,
+                    url: checkout_path,
+                    method: :post,
+                    data: { turbo: false } do |f| %>
+
+        <div class="auth-field">
+          <%= f.label :street_address, "Street Address" %>
+          <%= f.text_field :street_address,
+                           required: true,
+                           readonly: @preview %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :city %>
+          <%= f.text_field :city,
+                           required: true,
+                           readonly: @preview %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :province_id, "Province or Territory" %>
+
+          <% if @preview %>
+            <%= f.hidden_field :province_id %>
+            <p><%= @customer.province.name %></p>
+          <% else %>
+            <%= f.collection_select :province_id,
+                                    @provinces,
+                                    :id,
+                                    :name,
+                                    { prompt: "Select your province" },
+                                    { required: true } %>
+          <% end %>
+        </div>
+
+        <div class="auth-field">
+          <%= f.label :postal_code, "Postal Code" %>
+          <%= f.text_field :postal_code,
+                           required: true,
+                           readonly: @preview %>
+        </div>
+
+        <% if @preview %>
+          <%= f.submit "Confirm Order",
+                       class: "auth-submit-button" %>
+
+          <p>
+            <%= link_to "Edit Shipping Information", checkout_path %>
+          </p>
+        <% else %>
+          <%= f.submit "Review Order",
+                       class: "auth-submit-button" %>
+        <% end %>
+
+      <% end %>
+    </div>
+
+    <div class="checkout-card">
+      <h2>Order Summary</h2>
+
+      <% @cart_items.each do |product| %>
+        <% quantity = session[:cart][product.id.to_s].to_i %>
+
+        <div class="checkout-summary-item">
+          <span>
+            <%= product.name %> × <%= quantity %>
+          </span>
+
+          <strong>
+            <%= number_to_currency(product.price * quantity) %>
+          </strong>
+        </div>
+      <% end %>
+
+      <hr>
+
+      <div class="checkout-summary-item">
+        <strong>Subtotal</strong>
+        <strong><%= number_to_currency(@subtotal) %></strong>
+      </div>
+
+      <% if @preview %>
+
+        <div class="checkout-summary-item">
+          <span>GST (<%= @customer.province.gst_rate %>%)</span>
+          <strong><%= number_to_currency(@gst) %></strong>
+        </div>
+
+        <div class="checkout-summary-item">
+          <span>PST / QST (<%= @customer.province.pst_rate %>%)</span>
+          <strong><%= number_to_currency(@pst) %></strong>
+        </div>
+
+        <div class="checkout-summary-item">
+          <span>HST (<%= @customer.province.hst_rate %>%)</span>
+          <strong><%= number_to_currency(@hst) %></strong>
+        </div>
+
+        <hr>
+
+        <div class="checkout-summary-item">
+          <h3>Grand Total</h3>
+          <h3><%= number_to_currency(@grand_total) %></h3>
+        </div>
+
+        <p>Your order will be recorded as unpaid until payment is completed.</p>
+
+      <% else %>
+
+        <p>Applicable provincial taxes will be calculated
+          based on your shipping address.</p>
+
+      <% end %>
+
+      <%= link_to "Return to Shopping Bag", cart_path %>
+    </div>
+  </div>
+</section>ruby -rsecurerandom -e 'puts SecureRandom.hex(64)'

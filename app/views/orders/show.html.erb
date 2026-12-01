@@ -1,0 +1,106 @@
+<section class="checkout-page">
+  <h1>Order #<%= @order.id %></h1>
+  <p>Thank you for shopping with Dkosmetics!</p>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Order Details</h2>
+
+      <p>
+        <strong>Order Date:</strong>
+        <%= @order.created_at.strftime("%B %d, %Y") %>
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <%= @order.status.capitalize %>
+      </p>
+
+      <h3>Shipping Address</h3>
+
+      <p>
+        <%= @order.street_address %><br>
+        <%= @order.city %>,
+        <%= @order.province_name %><br>
+        <%= @order.postal_code %><br>
+        Canada
+      </p>
+
+      <h3>Purchased Products</h3>
+
+      <% @order.order_items.each do |item| %>
+        <div class="checkout-summary-item">
+          <span>
+            <%= item.product_name %>
+            × <%= item.quantity %>
+          </span>
+
+          <strong>
+            <%= number_to_currency(item.line_total) %>
+          </strong>
+        </div>
+
+        <p>
+          <%= number_to_currency(item.unit_price) %> each
+        </p>
+      <% end %>
+    </div>
+
+    <div class="checkout-card">
+      <h2>Invoice Summary</h2>
+
+      <div class="checkout-summary-item">
+        <span>Subtotal</span>
+        <strong><%= number_to_currency(@order.subtotal) %></strong>
+      </div>
+
+      <div class="checkout-summary-item">
+        <span>GST</span>
+        <strong><%= number_to_currency(@order.gst) %></strong>
+      </div>
+
+      <div class="checkout-summary-item">
+        <span>PST / QST</span>
+        <strong><%= number_to_currency(@order.pst) %></strong>
+      </div>
+
+      <div class="checkout-summary-item">
+        <span>HST</span>
+        <strong><%= number_to_currency(@order.hst) %></strong>
+      </div>
+
+      <hr>
+
+      <div class="checkout-summary-item">
+        <strong>Grand Total</strong>
+        <strong>
+          <%= number_to_currency(@order.grand_total) %>
+        </strong>
+      </div>
+
+      <% if @order.status == "unpaid" %>
+
+        <p><strong>Payment status: Unpaid</strong></p>
+
+        <%= button_to "Pay Now",
+                      pay_order_path(@order),
+                      method: :post,
+                      class: "auth-submit-button",
+                      form: { data: { turbo: false } } %>
+
+        <p>Secure payment powered by Stripe.</p>
+        <p>Test mode — no real money will be charged.</p>
+
+      <% else %>
+
+        <p style="color: green;">
+          <strong>Payment status: Paid</strong>
+        </p>
+
+      <% end %>
+
+      <%= link_to "Continue Shopping", root_path,
+                  class: "site-page-button" %>
+    </div>
+  </div>
+</section>
