@@ -6,11 +6,13 @@
     <div class="checkout-card">
       <h2>Order Details</h2>
 
-      <p><strong>Order Date:</strong>
+      <p>
+        <strong>Order Date:</strong>
         <%= @order.created_at.strftime("%B %d, %Y") %>
       </p>
 
-      <p><strong>Status:</strong>
+      <p>
+        <strong>Status:</strong>
         <%= @order.status.capitalize %>
       </p>
 
@@ -67,6 +69,8 @@
         <strong><%= number_to_currency(@order.hst) %></strong>
       </div>
 
+      <hr>
+
       <div class="checkout-summary-item">
         <strong>Grand Total</strong>
         <strong>
@@ -74,10 +78,29 @@
         </strong>
       </div>
 
-      <p>Payment status: <%= @order.status.capitalize %></p>
+      <% if @order.status == "unpaid" %>
+
+        <p><strong>Payment status: Unpaid</strong></p>
+
+        <%= button_to "Pay Now",
+                      pay_order_path(@order),
+                      method: :post,
+                      class: "auth-submit-button",
+                      form: { data: { turbo: false } } %>
+
+        <p>Secure payment powered by Stripe.</p>
+        <p>Test mode — no real money will be charged.</p>
+
+      <% else %>
+
+        <p style="color: green;">
+          <strong>Payment status: Paid</strong>
+        </p>
+
+      <% end %>
 
       <%= link_to "Continue Shopping", root_path,
-          class: "site-page-button" %>
+                  class: "site-page-button" %>
     </div>
   </div>
 </section>
