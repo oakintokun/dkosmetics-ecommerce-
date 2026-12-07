@@ -74,3 +74,23 @@ end
 
 puts "#{Product.count} products available."
 puts "#{Product.all.count { |p| p.image.attached? }} products with images."
+
+# Product tags and many-to-many relationships
+["Everyday Beauty", "Glam Collection", "Evening Look",
+ "Beauty Essentials", "Limited Edition"].each do |name|
+  Tag.find_or_create_by!(name: name)
+end
+
+{
+  "Clear Shine Gloss" => ["Everyday Beauty", "Beauty Essentials"],
+  "Rose Glow Gloss" => ["Everyday Beauty", "Glam Collection"]
+}.each do |product_name, tag_names|
+  product = Product.find_by(name: product_name)
+  next unless product
+
+  Tag.where(name: tag_names).each do |tag|
+    ProductTag.find_or_create_by!(product: product, tag: tag)
+  end
+end
+
+puts "#{Tag.count} product tags available."
