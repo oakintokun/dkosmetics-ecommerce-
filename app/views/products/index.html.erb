@@ -14,6 +14,7 @@
 
   <section id="shop" class="shop-section">
     <%= render "products/search_form" %>
+    <%= render "products/filters" %>
 
     <div class="section-heading">
       <span class="eyebrow">THE BEAUTY EDIT</span>
@@ -21,9 +22,10 @@
       <p>Little luxuries for your everyday glow.</p>
     </div>
 
-    <div class="product-grid">
+    <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
       <%= render @products %>
     </div>
+    <%= render "products/pagination", products: @products %>
   </section>
 
   <section class="shop-section" id="categories">

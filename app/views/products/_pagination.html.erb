@@ -1,0 +1,10 @@
+<% if products.total_pages > 1 %>
+  <div class="store-pagination">
+    <p class="pagination-summary">
+      Showing <%= products.offset_value + 1 %>–<%= products.offset_value + products.size %>
+      of <%= products.total_count %> products
+    </p>
+
+    <%= paginate products %>
+  </div>
+<% end %>

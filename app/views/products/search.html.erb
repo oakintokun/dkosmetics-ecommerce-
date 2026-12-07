@@ -1,5 +1,5 @@
 
-<section class="shop-section">
+<section class="shop-section" id="shop">
   <div class="section-heading">
     <span class="eyebrow">DKOSMETICS BEAUTY</span>
     <h1>Search Results</h1>
@@ -7,9 +7,10 @@
   </div>
 
   <%= render "products/search_form" %>
+    <%= render "products/filters" %>
 
   <p class="search-summary">
-    <%= pluralize(@products.size, "product") %> found
+    <%= pluralize(@products.total_count, "product") %> found
 
     <% if @keyword.present? %>
       for "<%= @keyword %>"
@@ -17,9 +18,10 @@
   </p>
 
   <% if @products.any? %>
-    <div class="product-grid">
+    <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
       <%= render @products %>
     </div>
+    <%= render "products/pagination", products: @products %>
   <% else %>
     <div class="no-results">
       <h2>No products found</h2>

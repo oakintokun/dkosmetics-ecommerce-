@@ -1,0 +1,17 @@
+<div class="product-filters">
+  <% [
+    ["All Products", ""],
+    ["On Sale", "on_sale"],
+    ["New Arrivals", "new_arrivals"],
+    ["Recently Updated", "recently_updated"]
+  ].each do |label, value| %>
+    <%= link_to label,
+        url_for(request.query_parameters.symbolize_keys.merge(
+          filter: value,
+          page: nil,
+          only_path: true,
+          anchor: "shop"
+        )),
+        class: "filter-button #{'active' if @filter.to_s == value}" %>
+  <% end %>
+</div>

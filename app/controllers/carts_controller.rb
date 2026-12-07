@@ -7,7 +7,7 @@ class CartsController < ApplicationController
                          .includes(:category)
 
     @subtotal = @cart_items.sum do |product|
-      product.price * session[:cart][product.id.to_s].to_i
+      product.effective_price * session[:cart][product.id.to_s].to_i
     end
   end
 

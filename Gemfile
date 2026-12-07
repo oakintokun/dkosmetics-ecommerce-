@@ -69,3 +69,5 @@ gem "devise"
 gem "activeadmin"
 gem "dartsass-rails"
 gem "stripe", "~> 21.1"
+
+gem "bootstrap", "~> 5.3"

@@ -34,7 +34,7 @@ class PaymentsController < ApplicationController
 
           checkout_session = Stripe::Checkout::Session.create(
             {
-              allowed_payment_method_types: ["card"],
+              allowed_payment_method_types: [ "card" ],
               mode: "payment",
 
               line_items: [

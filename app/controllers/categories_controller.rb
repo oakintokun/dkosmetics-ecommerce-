@@ -1,4 +1,3 @@
-
 class CategoriesController < ApplicationController
   def index
     @categories = Category
@@ -11,6 +10,7 @@ class CategoriesController < ApplicationController
       .where.not(name: "Scraped Demo Products")
       .find(params[:id])
 
-    @products = @category.products.order(:name)
+    @products = @category.products.order(:name, :id)
+                         .page(params[:page]).per(8)
   end
 end

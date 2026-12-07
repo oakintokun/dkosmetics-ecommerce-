@@ -1,14 +1,13 @@
 class Customer < ApplicationRecord
-
   belongs_to :province, optional: true
 has_many :orders, dependent: :restrict_with_error
   devise :database_authenticatable,
          :registerable,
          :recoverable,
          :validatable,
-         authentication_keys: [:username],
-         case_insensitive_keys: [:username, :email],
-         strip_whitespace_keys: [:username, :email]
+         authentication_keys: [ :username ],
+         case_insensitive_keys: [ :username, :email ],
+         strip_whitespace_keys: [ :username, :email ]
 
   validates :username,
             presence: true,
