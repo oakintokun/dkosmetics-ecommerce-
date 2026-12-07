@@ -1,0 +1,17 @@
+<% crumbs = storefront_breadcrumbs %>
+
+<% if crumbs.length > 1 %>
+  <nav class="store-breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <% crumbs.each do |label, path| %>
+        <li>
+          <% if path %>
+            <%= link_to label, path %>
+          <% else %>
+            <span aria-current="page"><%= label %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  </nav>
+<% end %>

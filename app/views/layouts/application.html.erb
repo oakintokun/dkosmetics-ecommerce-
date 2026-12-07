@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Dkosmetics" %></title>
 
@@ -85,6 +85,8 @@
         <%= message %>
       </div>
     <% end %>
+
+    <%= render "shared/breadcrumbs" %>
 
     <%= yield %>
 

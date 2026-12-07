@@ -1120,3 +1120,48 @@ body {
   background: #982750;
   color: white;
 }
+
+/* Breadcrumb Navigation */
+.store-breadcrumbs {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  font-size: 14px;
+}
+
+.store-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.store-breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+}
+
+.store-breadcrumbs li + li::before {
+  content: "›";
+  color: #b58b9a;
+}
+
+.store-breadcrumbs a {
+  color: #982750;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.store-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.store-breadcrumbs [aria-current="page"] {
+  color: #333;
+  font-weight: 600;
+}
