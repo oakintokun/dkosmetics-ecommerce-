@@ -4,7 +4,7 @@
     <% if product.image.attached? %>
       <%= image_tag product.image,
           alt: product.name,
-          style: "width: 100%; height: 100%; object-fit: cover;" %>
+          loading: "lazy" %>
     <% else %>
       <span>DK</span>
       <small>DKOSMETICS</small>

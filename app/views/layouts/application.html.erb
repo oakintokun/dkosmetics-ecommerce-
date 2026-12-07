@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8">
     <title><%= content_for(:title) || "Dkosmetics" %></title>
 
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,7 +25,7 @@
     <header class="site-header navbar navbar-expand-lg">
       <%= link_to "DKOSMETICS", root_path, class: "site-logo" %>
 
-      <nav class="site-nav nav">
+      <nav class="site-nav nav" aria-label="Main navigation">
         <%= link_to "Home", root_path %>
         <%= link_to "Shop", "#{root_path}#shop" %>
         <%= link_to "Categories", categories_path %>
@@ -88,12 +89,14 @@
 
     <%= render "shared/breadcrumbs" %>
 
-    <%= yield %>
+    <main id="main-content">
+      <%= yield %>
+    </main>
 
     <footer class="site-footer">
       <p>
         &copy; <%= Date.current.year %>
-        Dkosmetics Beauty Studio & Cosmetics.
+        Dkosmetics Beauty Studio &amp; Cosmetics.
         All rights reserved.
       </p>
     </footer>

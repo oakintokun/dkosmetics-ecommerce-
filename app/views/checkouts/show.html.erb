@@ -31,7 +31,11 @@
         </div>
 
         <div class="auth-field">
-          <%= f.label :province_id, "Province or Territory" %>
+          <% if @preview %>
+            <strong>Province or Territory</strong>
+          <% else %>
+            <%= f.label :province_id, "Province or Territory" %>
+          <% end %>
 
           <% if @preview %>
             <%= f.hidden_field :province_id %>
@@ -80,7 +84,7 @@
           </span>
 
           <strong>
-            <%= number_to_currency(product.price * quantity) %>
+            <%= number_to_currency(product.effective_price * quantity) %>
           </strong>
         </div>
       <% end %>

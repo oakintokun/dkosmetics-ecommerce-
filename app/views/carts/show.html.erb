@@ -21,10 +21,11 @@
               <p><%= number_to_currency(product.effective_price) %> each</p>
 
               <%= form_with url: update_item_cart_path, method: :patch, local: true do |f| %>
-                <%= f.hidden_field :product_id, value: product.id %>
-                <%= f.label :quantity, "Quantity" %>
+                <%= f.hidden_field :product_id, value: product.id, id: "product_id_#{product.id}" %>
+                <%= f.label :quantity, "Quantity", for: "quantity_#{product.id}" %>
                 <%= f.number_field :quantity,
                     value: quantity,
+                    id: "quantity_#{product.id}",
                     min: 1,
                     max: product.stock_quantity,
                     required: true %>
