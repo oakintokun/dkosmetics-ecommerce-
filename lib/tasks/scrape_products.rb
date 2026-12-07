@@ -24,11 +24,11 @@ begin
 
     next if name.nil? || price.nil?
 
-    products << [name, price, description]
+    products << [ name, price, description ]
   end
 
   CSV.open("db/scraped_products.csv", "w") do |csv|
-    csv << ["name", "price", "description"]
+    csv << [ "name", "price", "description" ]
 
     products.each do |product|
       csv << product

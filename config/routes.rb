@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
-  resource :checkout, only: [:show, :create]
+  resource :checkout, only: [ :show, :create ]
 
-  resources :orders, only: [:index, :show] do
+  resources :orders, only: [ :index, :show ] do
     member do
       post :pay, to: "payments#create"
       get :payment_success, to: "payments#success"
@@ -14,7 +14,7 @@ Rails.application.routes.draw do
     registrations: "customers/registrations"
   }
 
-  resources :categories, only: [:index, :show]
+  resources :categories, only: [ :index, :show ]
 
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
@@ -24,13 +24,13 @@ Rails.application.routes.draw do
 
   root "products#index"
 
-  resources :products, only: [:index, :show] do
+  resources :products, only: [ :index, :show ] do
     collection do
       get :search
     end
   end
 
-  resource :cart, only: [:show] do
+  resource :cart, only: [ :show ] do
     post :add
     patch :update_item
     delete :remove

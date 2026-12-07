@@ -20,7 +20,6 @@ ActiveAdmin.register Category do
     form action: resource_path(resource),
          method: :post,
          style: "display: inline-block;" do
-
       input type: "hidden", name: "_method", value: "delete"
       input type: "hidden",
             name: "authenticity_token",

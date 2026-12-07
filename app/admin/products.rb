@@ -25,7 +25,6 @@ ActiveAdmin.register Product do
     form action: resource_path(resource),
          method: :post,
          style: "display: inline-block;" do
-
       input type: "hidden", name: "_method", value: "delete"
       input type: "hidden",
             name: "authenticity_token",
@@ -54,7 +53,7 @@ ActiveAdmin.register Product do
     actions
   end
 
-  
+
 show do
   attributes_table do
     row :name
@@ -88,7 +87,7 @@ end
       f.input :description, as: :text
 
       f.input :category, as: :select,
-              collection: Category.order(:name).map { |category| [category.name, category.id] },
+              collection: Category.order(:name).map { |category| [ category.name, category.id ] },
               include_blank: "Select a Category"
 
       f.input :price, label: "Price (CAD)",

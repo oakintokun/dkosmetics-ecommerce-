@@ -1,17 +1,17 @@
 provinces = [
-  ["Alberta", "AB", 5, 0, 0],
-  ["British Columbia", "BC", 5, 7, 0],
-  ["Manitoba", "MB", 5, 7, 0],
-  ["New Brunswick", "NB", 0, 0, 15],
-  ["Newfoundland and Labrador", "NL", 0, 0, 15],
-  ["Nova Scotia", "NS", 0, 0, 14],
-  ["Ontario", "ON", 0, 0, 13],
-  ["Prince Edward Island", "PE", 0, 0, 15],
-  ["Quebec", "QC", 5, 9.975, 0],
-  ["Saskatchewan", "SK", 5, 6, 0],
-  ["Northwest Territories", "NT", 5, 0, 0],
-  ["Nunavut", "NU", 5, 0, 0],
-  ["Yukon", "YT", 5, 0, 0]
+  [ "Alberta", "AB", 5, 0, 0 ],
+  [ "British Columbia", "BC", 5, 7, 0 ],
+  [ "Manitoba", "MB", 5, 7, 0 ],
+  [ "New Brunswick", "NB", 0, 0, 15 ],
+  [ "Newfoundland and Labrador", "NL", 0, 0, 15 ],
+  [ "Nova Scotia", "NS", 0, 0, 14 ],
+  [ "Ontario", "ON", 0, 0, 13 ],
+  [ "Prince Edward Island", "PE", 0, 0, 15 ],
+  [ "Quebec", "QC", 5, 9.975, 0 ],
+  [ "Saskatchewan", "SK", 5, 6, 0 ],
+  [ "Northwest Territories", "NT", 5, 0, 0 ],
+  [ "Nunavut", "NU", 5, 0, 0 ],
+  [ "Yukon", "YT", 5, 0, 0 ]
 ]
 
 provinces.each do |name, code, gst, pst, hst|
@@ -76,14 +76,14 @@ puts "#{Product.count} products available."
 puts "#{Product.all.count { |p| p.image.attached? }} products with images."
 
 # Product tags and many-to-many relationships
-["Everyday Beauty", "Glam Collection", "Evening Look",
- "Beauty Essentials", "Limited Edition"].each do |name|
+[ "Everyday Beauty", "Glam Collection", "Evening Look",
+ "Beauty Essentials", "Limited Edition" ].each do |name|
   Tag.find_or_create_by!(name: name)
 end
 
 {
-  "Clear Shine Gloss" => ["Everyday Beauty", "Beauty Essentials"],
-  "Rose Glow Gloss" => ["Everyday Beauty", "Glam Collection"]
+  "Clear Shine Gloss" => [ "Everyday Beauty", "Beauty Essentials" ],
+  "Rose Glow Gloss" => [ "Everyday Beauty", "Glam Collection" ]
 }.each do |product_name, tag_names|
   product = Product.find_by(name: product_name)
   next unless product
