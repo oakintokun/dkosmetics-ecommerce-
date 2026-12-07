@@ -26,3 +26,51 @@ provinces.each do |name, code, gst, pst, hst|
 end
 
 puts "#{Province.count} provinces and territories available."
+
+# DKOSMETICS product catalogue
+require "json"
+
+catalogue = JSON.parse(
+  File.read(Rails.root.join("db/catalogue.json"))
+)
+
+catalogue.each do |item|
+  category = Category.find_or_create_by!(
+    name: item["category"]
+  ) do |record|
+    record.description = item["category_description"]
+  end
+
+  product = Product.find_or_initialize_by(
+    name: item["name"]
+  )
+
+  if product.new_record?
+    product.assign_attributes(
+      description: item["description"],
+      price: item["price"],
+      sale_price: item["sale_price"],
+      stock_quantity: item["stock_quantity"],
+      category: category
+    )
+
+    product.save!
+  end
+
+  image_path = Rails.root.join(
+    "db/product_images", item["image"]
+  )
+
+  if File.exist?(image_path) && !product.image.attached?
+    File.open(image_path, "rb") do |file|
+      product.image.attach(
+        io: file,
+        filename: item["image"],
+        content_type: "image/jpeg"
+      )
+    end
+  end
+end
+
+puts "#{Product.count} products available."
+puts "#{Product.all.count { |p| p.image.attached? }} products with images."
