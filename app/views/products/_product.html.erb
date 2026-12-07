@@ -1,5 +1,5 @@
-
-<article class="product-card">
+<div class="col">
+<article class="product-card card h-100">
   <div class="product-image-placeholder">
     <% if product.image.attached? %>
       <%= image_tag product.image,
@@ -37,16 +37,17 @@
 
       <%= link_to "View Product",
           product_path(product),
-          class: "view-product-button" %>
+          class: "view-product-button btn btn-outline-primary" %>
 
             <% if product.stock_quantity.positive? %>
   <%= button_to "Add to Bag", add_cart_path,
       method: :post,
       params: { product_id: product.id },
-      class: "add-to-cart-button" %>
+      class: "add-to-cart-button btn btn-primary" %>
 <% else %>
   <span class="out-of-stock">Out of Stock</span>
 <% end %>
     </div>
   </div>
 </article>
+</div>
