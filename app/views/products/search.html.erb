@@ -1,5 +1,5 @@
 
-<section class="shop-section">
+<section class="shop-section" id="shop">
   <div class="section-heading">
     <span class="eyebrow">DKOSMETICS BEAUTY</span>
     <h1>Search Results</h1>
@@ -7,6 +7,7 @@
   </div>
 
   <%= render "products/search_form" %>
+    <%= render "products/filters" %>
 
   <p class="search-summary">
     <%= pluralize(@products.total_count, "product") %> found

@@ -55,8 +55,8 @@ class CheckoutsController < ApplicationController
           product: product,
           product_name: product.name,
           quantity: quantity,
-          unit_price: product.price,
-          line_total: product.price * quantity
+          unit_price: product.effective_price,
+          line_total: product.effective_price * quantity
         )
 
         product.update!(
@@ -93,7 +93,7 @@ class CheckoutsController < ApplicationController
         raise "Insufficient stock for #{product.name}."
       end
 
-      @subtotal += product.price * quantity
+      @subtotal += product.effective_price * quantity
     end
 
     province = @customer.province
@@ -116,7 +116,7 @@ class CheckoutsController < ApplicationController
     end
 
     @subtotal = @cart_items.sum do |product|
-      product.price * session[:cart][product.id.to_s].to_i
+      product.effective_price * session[:cart][product.id.to_s].to_i
     end
   end
 

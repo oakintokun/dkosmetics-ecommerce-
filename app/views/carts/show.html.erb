@@ -18,7 +18,7 @@
 
             <div class="cart-product-info">
               <h3><%= link_to product.name, product_path(product) %></h3>
-              <p><%= number_to_currency(product.price) %> each</p>
+              <p><%= number_to_currency(product.effective_price) %> each</p>
 
               <%= form_with url: update_item_cart_path, method: :patch, local: true do |f| %>
                 <%= f.hidden_field :product_id, value: product.id %>
@@ -38,7 +38,7 @@
             </div>
 
             <strong class="cart-item-total">
-              <%= number_to_currency(product.price * quantity) %>
+              <%= number_to_currency(product.effective_price * quantity) %>
             </strong>
           </article>
         <% end %>

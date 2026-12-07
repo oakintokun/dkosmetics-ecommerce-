@@ -1,7 +1,9 @@
 class ProductsController < ApplicationController
   def index
-    @products = available_products.order(:name, :id)
-                                  .page(params[:page]).per(8)
+    @filter = params[:filter].to_s
+    @products = filter_products(available_products)
+                .order(:name, :id)
+                .page(params[:page]).per(8)
 
     @categories = Category
       .where.not(name: "Scraped Demo Products")
@@ -19,8 +21,8 @@ class ProductsController < ApplicationController
 
     @keyword = params[:keyword].to_s.strip
     @category_id = params[:category_id].presence
-
-    @products = available_products
+    @filter = params[:filter].to_s
+    @products = filter_products(available_products)
 
     if @keyword.present?
       keyword = "%#{ActiveRecord::Base.sanitize_sql_like(@keyword)}%"
@@ -46,5 +48,18 @@ class ProductsController < ApplicationController
       .joins(:category)
       .includes(:category)
       .where.not(categories: { name: "Scraped Demo Products" })
+  end
+
+  def filter_products(products)
+    case @filter
+    when "on_sale"
+      products.on_sale
+    when "new_arrivals"
+      products.new_arrivals
+    when "recently_updated"
+      products.recently_updated
+    else
+      products
+    end
   end
 end

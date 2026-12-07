@@ -22,7 +22,17 @@
 
     <div class="product-bottom">
       <strong class="product-price">
+        <% if product.on_sale? %>
+      <del class="original-price">
         <%= number_to_currency(product.price) %>
+      </del>
+      <span class="sale-price">
+        <%= number_to_currency(product.effective_price) %>
+      </span>
+      <span class="sale-badge">SALE</span>
+    <% else %>
+      <%= number_to_currency(product.price) %>
+    <% end %>
       </strong>
 
       <%= link_to "View Product",

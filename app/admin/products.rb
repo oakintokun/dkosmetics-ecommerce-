@@ -1,7 +1,7 @@
 
 ActiveAdmin.register Product do
   permit_params :name, :description, :price,
-                :stock_quantity, :category_id, :image
+                :stock_quantity, :category_id, :image, :sale_price
 
   menu priority: 2, label: "Products"
 
@@ -44,6 +44,9 @@ ActiveAdmin.register Product do
     column :category
     column :description
     column("Price") { |product| number_to_currency(product.price) }
+    column("Sale Price") do |product|
+      product.sale_price.present? ? number_to_currency(product.sale_price) : "Not on sale"
+    end
     column :stock_quantity
     actions
   end
@@ -55,6 +58,9 @@ show do
     row :description
     row :category
     row("Price") { |product| number_to_currency(product.price) }
+    row("Sale Price") do |product|
+      product.sale_price.present? ? number_to_currency(product.sale_price) : "Not on sale"
+    end
     row :stock_quantity
 
     row "Product Image" do |product|
@@ -81,6 +87,10 @@ end
 
       f.input :price, label: "Price (CAD)",
               input_html: { min: 0.01, step: 0.01 }
+
+      f.input :sale_price, label: "Sale Price (CAD)",
+              hint: "Leave blank if the product is not on sale.",
+              input_html: { min: 0.01, max: 99999999.99, step: 0.01 }
 
       f.input :stock_quantity, label: "Quantity in Stock"
 

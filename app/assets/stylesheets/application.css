@@ -1066,3 +1066,57 @@ body {
   color: #ffffff;
   border-color: #982750;
 }
+
+/* Product Sale Styling */
+.original-price {
+  color: #999;
+  font-size: 14px;
+  font-weight: 400;
+  margin-right: 6px;
+}
+
+.sale-price {
+  color: #982750;
+  font-weight: 700;
+}
+
+.sale-badge {
+  display: inline-block;
+  background: #982750;
+  color: white;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+/* Product Filters */
+.product-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0 35px;
+}
+
+.filter-button {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 1px solid #982750;
+  border-radius: 30px;
+  color: #982750;
+  background: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-button:hover {
+  background: #f8dce7;
+}
+
+.filter-button.active {
+  background: #982750;
+  color: white;
+}
